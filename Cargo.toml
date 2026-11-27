@@ -1,0 +1,34 @@
+[package]
+name = "ratchet-chat"
+version = "0.1.0"
+edition = "2021"
+description = "End-to-end encrypted chat in Rust: X3DH-style handshake + Double Ratchet over an untrusted WebSocket relay"
+license = "MIT"
+
+[lib]
+name = "ratchet_chat"
+path = "src/lib.rs"
+
+[[bin]]
+name = "relay"
+path = "src/bin/relay.rs"
+
+[[bin]]
+name = "chat"
+path = "src/bin/chat.rs"
+
+[dependencies]
+x25519-dalek = { version = "2", features = ["static_secrets", "zeroize"] }
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+chacha20poly1305 = "0.10"
+hkdf = "0.12"
+hmac = "0.12"
+sha2 = "0.10"
+rand_core = { version = "0.6", features = ["getrandom"] }
+zeroize = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+hex = "0.4"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "io-std", "sync", "time"] }
+tokio-tungstenite = "0.21"
+futures-util = { version = "0.3", features = ["sink"] }
